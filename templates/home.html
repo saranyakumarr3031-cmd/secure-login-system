@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% block title %}Secure Login | Home{% endblock %}
+{% block content %}
+<main class="container">
+<section class="hero">
+ <div><span class="eyebrow"><i class="fa-solid fa-lock"></i>&nbsp; Identity protection platform</span>
+ <h1>Your access.<br><span class="gradient">Your security.</span></h1>
+ <p class="lead">A modern authentication experience built to protect user accounts with strong password hashing, secure sessions, activity monitoring and optional two-factor authentication.</p>
+ <div class="hero-actions"><a class="btn" href="{{ url_for('register') }}">Create secure account <i class="fa-solid fa-arrow-right"></i></a><a class="btn btn-outline" href="{{ url_for('login') }}">Sign in</a></div>
+ <p class="muted" style="font-size:.85rem;margin-top:20px"><i class="fa-solid fa-circle-check" style="color:var(--green)"></i> Passwords are never stored in plain text</p>
+ </div>
+ <div class="visual"><div class="shield"><i class="fa-solid fa-shield-halved"></i></div><h3>Security overview</h3><p>Multiple layers. One protected account.</p><div class="status"><span>Password hashing</span><b>ACTIVE</b></div><div class="status"><span>Session protection</span><b>ACTIVE</b></div><div class="status"><span>2FA support</span><b>AVAILABLE</b></div></div>
+</section>
+<section class="section"><div class="section-title"><span class="eyebrow">Core protection</span><h2 class="heading mt-3">Security at every step</h2><p>Simple account access backed by practical security controls.</p></div>
+<div class="feature-grid">
+ <article class="feature"><div class="ico"><i class="fa-solid fa-fingerprint"></i></div><h3 class="mt-3">Hashed passwords</h3><p>Passwords are protected with bcrypt hashing before they are stored.</p></article>
+ <article class="feature"><div class="ico"><i class="fa-solid fa-shield"></i></div><h3 class="mt-3">Protected sessions</h3><p>Authenticated routes, CSRF protection and secure cookie settings help protect account access.</p></article>
+ <article class="feature"><div class="ico"><i class="fa-solid fa-mobile-screen"></i></div><h3 class="mt-3">Two-factor option</h3><p>Add a time-based authenticator code as an extra verification layer.</p></article>
+</div></section></main>
+{% endblock %}

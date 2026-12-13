@@ -1,0 +1,6 @@
+{% extends "dashboard_base.html" %}{% block title %}Login activity{% endblock %}{% block dashboard_content %}
+<header class="page-head"><span class="eyebrow">Security timeline</span><h1 class="mt-3">Login activity</h1><p>Recent authentication and account events associated with your account.</p></header>
+<section class="panel"><div class="table-wrap"><table class="table"><thead><tr><th>Event</th><th>Status</th><th>Details</th><th>IP address</th><th>Time (UTC)</th></tr></thead><tbody>
+{% for item in activities %}<tr><td>{{ item.event }}</td><td>{% if item.success %}<span class="pill">Success</span>{% else %}<span class="pill bad">Failed</span>{% endif %}</td><td>{{ item.detail or '—' }}</td><td>{{ item.ip_address or '—' }}</td><td>{{ item.created_at }}</td></tr>{% else %}<tr><td colspan="5" class="empty">No activity recorded yet.</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Create account{% endblock %}{% block content %}
+<div class="auth-wrap"><section class="auth-card"><span class="eyebrow">New account</span><h1 class="mt-3">Create your account</h1><p class="muted">Start with a strong password and protected access.</p>
+<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label class="form-label">Full name</label><input class="form-control" name="name" maxlength="80" required autocomplete="name" value="{{ request.form.get('name','') }}">
+<label class="form-label">Email address</label><input class="form-control" type="email" name="email" required autocomplete="email" value="{{ request.form.get('email','') }}">
+<label class="form-label">Password</label><input class="form-control" id="password" type="password" name="password" required minlength="10" autocomplete="new-password"><div class="form-help">10+ characters, uppercase, lowercase, number and symbol.</div>
+<label class="form-label">Confirm password</label><input class="form-control" type="password" name="confirm_password" required autocomplete="new-password">
+<button class="btn w-100">Create account <i class="fa-solid fa-arrow-right"></i></button></form>
+<p class="muted text-center mt-4 mb-0">Already registered? <a style="color:#67e8f9" href="{{ url_for('login') }}">Sign in</a></p></section></div>{% endblock %}

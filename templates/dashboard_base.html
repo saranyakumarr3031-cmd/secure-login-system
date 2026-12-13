@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block content %}
+<div class="app-shell">
+<aside class="sidebar"><div class="side-title">Workspace</div><nav class="side">
+<a class="{{ 'active' if request.endpoint == 'dashboard' else '' }}" href="{{ url_for('dashboard') }}"><i class="fa-solid fa-grid-2"></i> Overview</a>
+<a class="{{ 'active' if request.endpoint == 'profile' else '' }}" href="{{ url_for('profile') }}"><i class="fa-regular fa-user"></i> My profile</a>
+<a class="{{ 'active' if request.endpoint == 'change_password' else '' }}" href="{{ url_for('change_password') }}"><i class="fa-solid fa-key"></i> Password</a>
+<a class="{{ 'active' if request.endpoint == 'two_factor' else '' }}" href="{{ url_for('two_factor') }}"><i class="fa-solid fa-mobile-screen"></i> Two-factor</a>
+<a class="{{ 'active' if request.endpoint == 'login_activity' else '' }}" href="{{ url_for('login_activity') }}"><i class="fa-solid fa-clock-rotate-left"></i> Login activity</a>
+</nav><div class="side-title" style="margin-top:25px">Account</div><div class="muted" style="padding:0 10px;font-size:.86rem;overflow-wrap:anywhere">{{ current_user.email }}</div></aside>
+<main class="content">{% block dashboard_content %}{% endblock %}</main>
+</div>
+{% endblock %}

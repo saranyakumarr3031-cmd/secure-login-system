@@ -1,0 +1,4 @@
+{% extends "dashboard_base.html" %}{% block title %}My profile{% endblock %}{% block dashboard_content %}
+<header class="page-head"><span class="eyebrow">Personal settings</span><h1 class="mt-3">My profile</h1><p>Update the name associated with your account.</p></header>
+<section class="panel" style="max-width:650px"><form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label class="form-label">Full name</label><input class="form-control" name="name" maxlength="80" required value="{{ current_user.name }}"><label class="form-label">Email address</label><input class="form-control" value="{{ current_user.email }}" disabled><div class="form-help">Email address is fixed for this demo account.</div><button class="btn">Save profile</button></form></section>
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Sign in{% endblock %}{% block content %}
+<div class="auth-wrap"><section class="auth-card"><span class="eyebrow">Welcome back</span><h1 class="mt-3">Sign in securely</h1><p class="muted">Enter your account credentials to continue.</p>
+<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label class="form-label">Email address</label><input class="form-control" type="email" name="email" required autocomplete="username" value="{{ request.form.get('email','') }}">
+<label class="form-label">Password</label><input class="form-control" type="password" name="password" required autocomplete="current-password">
+<div class="text-end mt-2"><a href="{{ url_for('forgot_password') }}" style="color:#67e8f9;font-size:.88rem">Forgot password?</a></div>
+<button class="btn w-100">Sign in <i class="fa-solid fa-arrow-right"></i></button></form>
+<p class="muted text-center mt-4">New here? <a style="color:#67e8f9" href="{{ url_for('register') }}">Create an account</a></p></section></div>{% endblock %}
